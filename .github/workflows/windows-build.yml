@@ -1,0 +1,31 @@
+name: Windows x64 build
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run offline self-test
+        shell: cmd
+        run: Build-and-Launch.cmd --build-only
+      - name: Stage portable app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          Copy-Item Arkadia.GpuMonitor.exe,README.md,self-test.txt -Destination dist
+          Copy-Item assets -Destination dist -Recurse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Arkadia-GPU-Monitor-v1.0.1-windows-x64
+          path: dist/
+          if-no-files-found: error

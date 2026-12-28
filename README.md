@@ -106,9 +106,9 @@ and runtime behaviour must be verified on Lexa. The app uses the official crest 
 ## Changes in v1.0.1
 
 - Official raster crest in the app header and official ICO in the executable.
-- Midnight navy, signal teal and ice-highlight brand palette.
+- Midnight navy native Windows 11 title bar, signal teal and ice-highlight brand palette.
 - Automated Windows build and offline self-test workflow.
-- GPU monitoring functionality remains read-only and unchanged.
+- Fixed the filename sanitisation regression that blocked the v1.0 self-test; GPU monitoring functionality remains read-only.
 
 ## Technical references
 

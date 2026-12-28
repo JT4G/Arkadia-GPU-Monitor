@@ -1,0 +1,7 @@
+*.exe
+*.pdb
+self-test.txt
+dist/
+.vs/
+bin/
+obj/
